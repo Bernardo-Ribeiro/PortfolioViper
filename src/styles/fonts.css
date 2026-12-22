@@ -1,0 +1,92 @@
+/* ==========================================================================
+   Fontes Oficiais Auto-Hospedadas (Vcr3ator)
+   MADE TOMMY (Moderno + Outline) + Aerosoldier + Slopdogz + Spray Letters + Griffiths
+   ========================================================================== */
+
+@font-face {
+  font-family: 'MADE TOMMY';
+  src: url('../assets/fonts/MADE-TOMMY-Regular_PERSONAL-USE.otf') format('opentype');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'MADE TOMMY';
+  src: url('../assets/fonts/MADE-TOMMY-Medium_PERSONAL-USE.otf') format('opentype');
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'MADE TOMMY';
+  src: url('../assets/fonts/MADE-TOMMY-Bold_PERSONAL-USE.otf') format('opentype');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'MADE TOMMY';
+  src: url('../assets/fonts/MADE-TOMMY-ExtraBold_PERSONAL-USE.otf') format('opentype');
+  font-weight: 800;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'MADE TOMMY';
+  src: url('../assets/fonts/MADE-TOMMY-Black_PERSONAL-USE.otf') format('opentype');
+  font-weight: 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'MADE TOMMY Outline';
+  src: url('../assets/fonts/MADE-TOMMY-Black-Outline_PERSONAL-USE.otf') format('opentype');
+  font-weight: 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Aerosoldier Drip';
+  src: url('../assets/fonts/AerosoldierDrip_PERSONAL_USE_ONLY.otf') format('opentype');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Aerosoldier Basic';
+  src: url('../assets/fonts/AerosoldierBasic_PERSONAL_USE_ONLY.otf') format('opentype');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Slopdogz';
+  src: url('../assets/fonts/Slopdogz_PERSONAL_USE_ONLY.otf') format('opentype');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Spray Letters';
+  src: url('../assets/fonts/Spray-Letters.otf') format('opentype');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Griffiths';
+  src: url('../assets/fonts/Griffiths.otf') format('opentype');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
