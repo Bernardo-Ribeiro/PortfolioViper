@@ -1778,12 +1778,14 @@ a {
   flex-wrap: wrap;
   align-items: baseline;
   gap: 0.22em;
+  margin-top: 0.08em;
 }
 
 .hero-graffiti-wrap {
   position: relative;
   display: inline-block;
-  padding-inline: 0.06em;
+  padding: 0 0.08em;
+  overflow: visible;
 }
 
 .hero-graffiti-ghost {
@@ -1804,9 +1806,10 @@ a {
   font-family: var(--font-graffiti);
   font-weight: 400;
   font-size: 1.18em;
-  line-height: 0.92;
+  line-height: 1.18;
   letter-spacing: 0.02em;
-  padding-inline: 0.06em;
+  padding: 0.18em 0.24em 0.3em 0.3em;
+  margin: -0.18em -0.24em -0.3em -0.22em;
   background: var(--gold-text-gradient);
   -webkit-background-clip: text;
   background-clip: text;
@@ -1947,7 +1950,9 @@ a {
   font-family: var(--font-graffiti-alt);
   font-weight: 400;
   font-size: clamp(2.1rem, 5vw, 4rem);
+  line-height: 1.25;
   letter-spacing: 0.03em;
+  padding: 0.15em 0.3em 0.25em;
   background: var(--gold-text-gradient);
   -webkit-background-clip: text;
   background-clip: text;
@@ -1995,7 +2000,9 @@ a {
   font-family: var(--font-graffiti);
   font-weight: 400;
   font-size: 1.18em;
-  padding-inline: 0.06em;
+  line-height: 1.18;
+  padding: 0.18em 0.24em 0.3em 0.3em;
+  margin: -0.18em -0.24em -0.3em -0.22em;
   background: var(--gold-text-gradient);
   -webkit-background-clip: text;
   background-clip: text;

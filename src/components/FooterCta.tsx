@@ -1,6 +1,6 @@
 import { useRef } from 'react';
 import { SITE_CONFIG } from '../data/projects';
-import { gsap, MOTION, useGSAP } from '../lib/gsap';
+import { gsap, useGSAP } from '../lib/gsap';
 import { CurvedLoopArrow, MarkerScribble } from './GraffitiMarks';
 import { InstagramIcon } from './Icons';
 import { Magnetic } from './Magnetic';
@@ -93,19 +93,6 @@ export function FooterCta() {
             once: true,
           },
         });
-
-        gsap.from('.cta-ig-lockup', {
-          y: 22,
-          opacity: 0,
-          duration: MOTION.durReveal,
-          delay: 0.16,
-          ease: MOTION.easeSmooth,
-          scrollTrigger: {
-            trigger: '.cta-block',
-            start: 'top 82%',
-            once: true,
-          },
-        });
       });
 
       return () => mm.revert();
@@ -141,22 +128,6 @@ export function FooterCta() {
 
             <div className="cta-action-col">
               <CurvedLoopArrow className="cta-arrow-mark" />
-
-              <a
-                className="cta-ig-lockup"
-                href={SITE_CONFIG.instagramUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label={`Abrir Instagram ${SITE_CONFIG.instagramHandle}`}
-              >
-                <img
-                  src={SITE_CONFIG.instagramLockupUrl}
-                  alt={`Instagram ${SITE_CONFIG.brand}`}
-                  width={184}
-                  height={48}
-                  loading="lazy"
-                />
-              </a>
 
               <Magnetic strength={0.22}>
                 <a

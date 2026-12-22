@@ -175,10 +175,10 @@ export function ViperSiteSignatureOverlay({ active }: { active: boolean }) {
   const reduceMotion = Boolean(useReducedMotion());
   const { scrollYProgress } = useScroll();
 
-  const y = useTransform(scrollYProgress, [0, 0.25, 1], ['0vh', '-12vh', '-24vh']);
-  const opacity = useTransform(scrollYProgress, [0, 0.14, 0.28, 0.88, 1], [0.92, 0.5, 0.11, 0.09, 0.22]);
-  const scale = useTransform(scrollYProgress, [0, 0.26, 1], [1, 0.84, 0.78]);
-  const rotate = useTransform(scrollYProgress, [0, 0.5, 1], [-3, 1.5, -2]);
+  const y = useTransform(scrollYProgress, [0, 0.4, 1], ['0vh', '-4vh', '-6vh']);
+  const opacity = useTransform(scrollYProgress, [0, 0.14, 0.3, 0.88, 1], [0.92, 0.45, 0.11, 0.09, 0.2]);
+  const scale = useTransform(scrollYProgress, [0, 0.3, 1], [1, 0.86, 0.82]);
+  const rotate = useTransform(scrollYProgress, [0, 0.5, 1], [-3, 1, -2]);
 
   return (
     <motion.div

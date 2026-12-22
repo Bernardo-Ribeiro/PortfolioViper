@@ -35,6 +35,8 @@
   text-transform: none;
   letter-spacing: -0.01em;
   font-size: 1.12em;
+  padding-inline: 0.08em 0.14em;
+  margin-inline: -0.08em -0.14em;
   background: var(--gold-text-gradient);
   -webkit-background-clip: text;
   background-clip: text;
@@ -58,12 +60,12 @@
     drop-shadow(0 12px 34px rgba(0, 0, 0, 0.45));
 }
 
-/* Camada fixa flutuante sobre o site inteiro (pointer-events: none) */
+/* Camada fixa flutuante na parte inferior direita (pointer-events: none) */
 .viper-site-signature-overlay {
   position: fixed;
-  right: clamp(-3rem, 3vw, 2.5rem);
-  top: clamp(5rem, 11vh, 8.5rem);
-  width: clamp(220px, 28vw, 420px);
+  right: clamp(1rem, 3vw, 2.75rem);
+  bottom: clamp(1rem, 3.5vh, 2.75rem);
+  width: clamp(190px, 21vw, 310px);
   z-index: 42;
   pointer-events: none;
   will-change: transform, opacity;
@@ -253,10 +255,10 @@
 
 @media (max-width: 768px) {
   .viper-site-signature-overlay {
-    width: 170px;
-    right: -1.5rem;
-    top: 4.75rem;
-    opacity: 0.24 !important;
+    width: 150px;
+    right: 0.75rem;
+    bottom: 1rem;
+    opacity: 0.2 !important;
   }
 
   .scale-up-small-anchor {
