@@ -1,10 +1,11 @@
 import { useRef } from 'react';
 import { SHOWREEL, SITE_CONFIG, type ProjectItem } from '../data/projects';
 import { gsap, MOTION, useGSAP } from '../lib/gsap';
-import { CurvedLoopArrow, SprayBrandV } from './GraffitiMarks';
+import { CurvedLoopArrow } from './GraffitiMarks';
 import { ArrowUpRightIcon, PlayIcon } from './Icons';
 import { Magnetic } from './Magnetic';
 import { RollText } from './RollText';
+import { ScaleUpFrame } from './ScaleUpFrame';
 import { SplitText } from './SplitText';
 
 interface HeroProps {
@@ -13,7 +14,7 @@ interface HeroProps {
 }
 
 export function Hero({ introDone, onOpenProject }: HeroProps) {
-  const heroRef = useRef<HTMLElement>(null);
+  const heroRef = useRef<HTMLDivElement>(null);
 
   useGSAP(
     () => {
@@ -22,7 +23,6 @@ export function Hero({ introDone, onOpenProject }: HeroProps) {
       const mm = gsap.matchMedia();
 
       mm.add('(prefers-reduced-motion: no-preference)', () => {
-        // Preparar todos os traços SVG de grafite da Hero para desenho ao vivo
         const drawPaths = heroRef.current?.querySelectorAll<SVGPathElement>(
           '.graffiti-draw-path, .graffiti-drip-path'
         );
@@ -35,125 +35,34 @@ export function Hero({ introDone, onOpenProject }: HeroProps) {
           defaults: { ease: 'power4.out' },
         });
 
-        // 1. Cascata tipográfica moderna + colisão da tag street "REAL!"
         tl.fromTo(
           '.hero-char',
           { yPercent: 120, rotate: 3, opacity: 0 },
-          { yPercent: 0, rotate: 0, opacity: 1, duration: 0.78, stagger: 0.02 }
+          { yPercent: 0, rotate: 0, opacity: 1, duration: 0.76, stagger: 0.018 }
         )
+          .fromTo(
+            '.hero-serif-phrase',
+            { y: 24, opacity: 0 },
+            { y: 0, opacity: 1, duration: 0.72, ease: 'power3.out' },
+            '-=0.52'
+          )
           .fromTo(
             '.hero-graffiti-tag',
             { scale: 1.24, rotate: -10, opacity: 0, y: 18 },
             { scale: 1, rotate: -4, opacity: 1, y: 0, duration: 0.65, ease: 'power4.out' },
-            '-=0.45'
-          )
-          // 2. Loop de spray pintando por trás do título (estilo RERISE)
-          .to(
-            '.hero-spray-bg .graffiti-draw-path',
-            { strokeDashoffset: 0, duration: 1.05, ease: 'power3.inOut' },
-            '-=0.58'
-          )
-          .to(
-            '.hero-spray-bg .graffiti-drip-path',
-            { strokeDashoffset: 0, duration: 0.45, ease: 'power2.out' },
-            '-=0.28'
+            '-=0.5'
           )
           .fromTo(
             '.hero-side',
-            { y: 28, opacity: 0 },
+            { y: 26, opacity: 0 },
             { y: 0, opacity: 1, duration: MOTION.durReveal, ease: MOTION.easeSmooth },
-            '-=0.78'
+            '-=0.68'
           )
-          // 3. Seta rabiscada à mão desenhando em direção ao Showreel
           .to(
             '.hero-arrow-mark .graffiti-draw-path',
             { strokeDashoffset: 0, duration: 0.6, stagger: 0.14, ease: 'power3.out' },
-            '-=0.48'
-          )
-          .fromTo(
-            '.showreel-frame',
-            {
-              clipPath: 'inset(10% 5% 0% 5% round 14px)',
-              scale: 0.94,
-              opacity: 0,
-            },
-            {
-              clipPath: 'inset(0% 0% 0% 0% round 14px)',
-              scale: 1,
-              opacity: 1,
-              duration: 0.95,
-              ease: 'power4.out',
-            },
-            '-=0.65'
+            '-=0.45'
           );
-
-        // Multi-layer ScrollTrigger scrub (texto, spray de fundo e Showreel em camadas distintas)
-        gsap.to('.hero-spray-bg', {
-          yPercent: 18,
-          rotate: 4,
-          scale: 1.08,
-          ease: 'none',
-          scrollTrigger: {
-            trigger: heroRef.current,
-            start: 'top top',
-            end: 'bottom top',
-            scrub: 0.75,
-          },
-        });
-
-        gsap.to('.hero-top', {
-          yPercent: -10,
-          opacity: 0.4,
-          ease: 'none',
-          scrollTrigger: {
-            trigger: heroRef.current,
-            start: 'top top',
-            end: '55% top',
-            scrub: 0.6,
-          },
-        });
-
-        gsap.fromTo(
-          '.showreel-frame',
-          { clipPath: 'inset(0% 3% 0% 3% round 14px)' },
-          {
-            clipPath: 'inset(0% 0% 0% 0% round 14px)',
-            ease: 'none',
-            scrollTrigger: {
-              trigger: '.showreel-stage',
-              start: 'top 75%',
-              end: 'top 20%',
-              scrub: 0.65,
-            },
-          }
-        );
-
-        gsap.fromTo(
-          '.showreel-poster',
-          { yPercent: -8, scale: 1.12 },
-          {
-            yPercent: 8,
-            scale: 1.02,
-            ease: 'none',
-            scrollTrigger: {
-              trigger: '.showreel-frame',
-              start: 'top bottom',
-              end: 'bottom top',
-              scrub: 0.8,
-            },
-          }
-        );
-
-        gsap.to('.showreel-overlay', {
-          y: -18,
-          ease: 'none',
-          scrollTrigger: {
-            trigger: '.showreel-frame',
-            start: 'top bottom',
-            end: 'bottom top',
-            scrub: 0.8,
-          },
-        });
       });
 
       return () => mm.revert();
@@ -162,105 +71,117 @@ export function Hero({ introDone, onOpenProject }: HeroProps) {
   );
 
   return (
-    <section
-      ref={heroRef}
-      className="section section--deep section--urban-grid hero"
-      aria-labelledby="hero-title"
-    >
-      {/* Camada de spray dourado metálico do "V" oficial atrás da tipografia */}
-      <div className="hero-spray-bg" aria-hidden="true">
-        <SprayBrandV />
-      </div>
-      <div className="hero-spray-watermark" aria-hidden="true">
-        VCR3ATOR
-      </div>
+    <div ref={heroRef} className="hero-journey-entry section--deep section--urban-grid">
+      <section className="hero hero--compact" aria-labelledby="hero-title">
+        <div className="hero-spray-watermark" aria-hidden="true">
+          VIPER
+        </div>
 
-      <div className="container hero-container">
-        <div className="hero-top">
-          <div className="hero-headline-block">
-            <h1 className="hero-title hero-title--editorial" id="hero-title">
-              <span className="hero-line">
-                <SplitText text="CORTES QUE" mode="chars" itemClassName="hero-char" />
-              </span>
-              <span className="hero-line">
-                <SplitText text="SEGURAM." mode="chars" itemClassName="hero-char" />
-              </span>
-              <span className="hero-line hero-line--collision">
-                <SplitText text="RITMO" mode="chars" itemClassName="hero-char" />{' '}
-                <span className="hero-graffiti-wrap">
-                  <span className="hero-graffiti-ghost" aria-hidden="true">
-                    REAL
-                  </span>
-                  <span className="hero-graffiti-tag">REAL!</span>
+        <div className="container hero-container">
+          <div className="hero-top">
+            <div className="hero-headline-block">
+              <p className="hero-editorial-eyebrow">
+                <span className="serif-italic">Vcr3ator</span>
+                <span className="eyebrow-divider">·</span>
+                <span>EDIÇÃO DE VÍDEO</span>
+              </p>
+
+              <h1 className="hero-title hero-title--editorial" id="hero-title">
+                <span className="hero-line">
+                  <SplitText text="ESTÉTICA FINA," mode="chars" itemClassName="hero-char" />
                 </span>
-              </span>
-            </h1>
-          </div>
-
-          <div className="hero-side">
-            <p className="hero-kicker">EDIÇÃO DE VÍDEO // MARCAS &amp; AGÊNCIAS</p>
-            <p className="hero-lead">
-              Comerciais, institucionais e verticais com corte preciso, ritmo urbano e acabamento de
-              ilha — sem cara engessada, feitos para segurar atenção do primeiro ao último frame.
-            </p>
-
-            <div className="hero-actions">
-              <Magnetic strength={0.22}>
-                <a
-                  className="btn btn-primary"
-                  href={SITE_CONFIG.instagramUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  data-cursor="DM NO IG"
-                >
-                  <RollText>Chamar no Instagram</RollText>
-                  <ArrowUpRightIcon />
-                </a>
-              </Magnetic>
-              <a className="btn btn-secondary" href="#projetos" data-cursor="hover">
-                <RollText>Ver projetos</RollText>
-              </a>
-            </div>
-
-            <div className="hero-arrow-cue" aria-hidden="true">
-              <span className="hero-arrow-caption">dá o play</span>
-              <CurvedLoopArrow className="hero-arrow-mark" />
-            </div>
-          </div>
-        </div>
-
-        <div className="showreel-stage">
-          <div className="showreel-frame">
-            <button
-              className="showreel-trigger"
-              type="button"
-              onClick={() => onOpenProject(SHOWREEL)}
-              data-cursor="PLAY REEL"
-              aria-label="Assistir Showreel completo"
-            >
-              <div className="showreel-poster" aria-hidden="true" />
-
-              <div className="showreel-overlay">
-                <div className="showreel-top">
-                  <span className="showreel-label">{SHOWREEL.resultBadge}</span>
-                </div>
-
-                <div className="showreel-bottom">
-                  <div>
-                    <p className="showreel-caption">Seleção de comerciais, campanhas e motion</p>
-                    <p className="showreel-sub">{SHOWREEL.scope}</p>
-                  </div>
-
-                  <span className="play-pill">
-                    <PlayIcon />
-                    <RollText>Assistir Showreel</RollText>
+                <span className="hero-line hero-line--serif-mix">
+                  <span className="hero-serif-phrase">escola de</span>{' '}
+                  <SplitText text="RUA." mode="chars" itemClassName="hero-char" />
+                </span>
+                <span className="hero-line hero-line--collision">
+                  <SplitText text="CORTE" mode="chars" itemClassName="hero-char" />{' '}
+                  <span className="hero-graffiti-wrap">
+                    <span className="hero-graffiti-ghost" aria-hidden="true">
+                      REAL
+                    </span>
+                    <span className="hero-graffiti-tag">REAL!</span>
                   </span>
-                </div>
+                </span>
+              </h1>
+            </div>
+
+            <div className="hero-side">
+              <p className="hero-lead">
+                Comerciais, clipes e filmes curtos para marcas e produtoras. Montagem guiada por
+                música, imagem limpa e peso de rua.
+              </p>
+
+              <div className="hero-actions">
+                <Magnetic strength={0.22}>
+                  <a
+                    className="btn btn-primary"
+                    href={SITE_CONFIG.instagramUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    <RollText>Chamar no Instagram</RollText>
+                    <ArrowUpRightIcon />
+                  </a>
+                </Magnetic>
+                <a className="btn btn-secondary" href="#viagem">
+                  <RollText>Ver trabalhos</RollText>
+                </a>
               </div>
-            </button>
+
+              <div className="hero-arrow-cue" aria-hidden="true">
+                <span className="hero-arrow-caption">dá o play</span>
+                <CurvedLoopArrow className="hero-arrow-mark" />
+              </div>
+            </div>
           </div>
         </div>
-      </div>
-    </section>
+      </section>
+
+      <ScaleUpFrame
+        id="showreel"
+        posterSrc={SHOWREEL.thumbnailUrl}
+        videoSrc={SHOWREEL.previewVideoUrl}
+        alt={SHOWREEL.title}
+        from={0.32}
+        radius={14}
+        length={1.35}
+        intro={
+          <div className="scale-up-header">
+            <span className="scale-up-kicker">SHOWREEL 2026</span>
+            <h2 className="scale-up-heading">
+              Um minuto na <em className="serif-italic">ilha do Viper.</em>
+            </h2>
+          </div>
+        }
+        overlay={
+          <button
+            type="button"
+            className="scale-up-hit-overlay"
+            aria-label="Assistir Showreel 2026 com som"
+            onClick={() => onOpenProject(SHOWREEL)}
+          >
+            <div className="showreel-overlay">
+              <div className="showreel-top">
+                <span className="showreel-label">{SHOWREEL.resultBadge}</span>
+              </div>
+
+              <div className="showreel-bottom">
+                <div>
+                  <p className="showreel-caption">
+                    Moda, rua e <span className="serif-italic">narrativa</span>
+                  </p>
+                </div>
+
+                <span className="play-pill">
+                  <PlayIcon />
+                  <RollText>Assistir com som</RollText>
+                </span>
+              </div>
+            </div>
+          </button>
+        }
+      />
+    </div>
   );
 }

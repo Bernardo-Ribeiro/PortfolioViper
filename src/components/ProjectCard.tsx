@@ -69,7 +69,6 @@ export function ProjectCard({ project, onSelect }: ProjectCardProps) {
       <button
         className="project-card-trigger"
         type="button"
-        data-cursor="VER PROJETO"
         onClick={() => onSelect(project)}
       >
         <div className="project-media">
@@ -78,7 +77,7 @@ export function ProjectCard({ project, onSelect }: ProjectCardProps) {
               <img
                 className="project-thumb"
                 src={project.thumbnailUrl}
-                alt={`${project.title} — ${project.client}`}
+                alt={`${project.title}, ${project.client}`}
                 loading="lazy"
               />
             ) : (

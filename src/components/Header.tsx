@@ -35,8 +35,7 @@ export function Header() {
         <a
           className="brand-logo"
           href="#topo"
-          data-cursor="hover"
-          aria-label={`${SITE_CONFIG.brand} — Página inicial`}
+          aria-label={`${SITE_CONFIG.brand}, página inicial`}
         >
           <img
             className="brand-logo-img"
@@ -67,8 +66,16 @@ export function Header() {
             <li>
               <a
                 className="nav-link"
+                href="#viagem"
+                onClick={() => setIsMenuOpen(false)}
+              >
+                <RollText>Estilos</RollText>
+              </a>
+            </li>
+            <li>
+              <a
+                className="nav-link"
                 href="#projetos"
-                data-cursor="hover"
                 onClick={() => setIsMenuOpen(false)}
               >
                 <RollText>Projetos</RollText>
@@ -78,7 +85,6 @@ export function Header() {
               <a
                 className="nav-link"
                 href="#sobre"
-                data-cursor="hover"
                 onClick={() => setIsMenuOpen(false)}
               >
                 <RollText>Sobre</RollText>
@@ -88,7 +94,6 @@ export function Header() {
               <a
                 className="nav-link"
                 href="#contato"
-                data-cursor="hover"
                 onClick={() => setIsMenuOpen(false)}
               >
                 <RollText>Contato</RollText>
@@ -102,7 +107,6 @@ export function Header() {
               href={SITE_CONFIG.instagramUrl}
               target="_blank"
               rel="noopener noreferrer"
-              data-cursor="DM NO IG"
             >
               <InstagramIcon />
               <RollText>Chamar no Instagram</RollText>

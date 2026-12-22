@@ -1,13 +1,15 @@
 import { useCallback, useState } from 'react';
 import { AboutSection } from './components/AboutSection';
-import { CursorFollower } from './components/CursorFollower';
 import { FooterCta } from './components/FooterCta';
 import { GraffitiDefs } from './components/GraffitiMarks';
 import { Header } from './components/Header';
 import { Hero } from './components/Hero';
 import { IntroCurtain } from './components/IntroCurtain';
+import { NeonScriptPartners } from './components/NeonScriptPartners';
+import { ParallaxJourney } from './components/ParallaxJourney';
 import { ProjectModal } from './components/ProjectModal';
 import { ProjectsSection } from './components/ProjectsSection';
+import { ViperSiteSignatureOverlay } from './components/ViperLogoScript';
 import type { ProjectItem } from './data/projects';
 import { useSmoothScroll } from './lib/useSmoothScroll';
 
@@ -25,7 +27,9 @@ export function App() {
     <>
       <GraffitiDefs />
       {!introDone && <IntroCurtain onComplete={handleIntroComplete} />}
-      <CursorFollower />
+
+      {/* Assinatura V creator flutuando sutilmente por cima da jornada */}
+      <ViperSiteSignatureOverlay active={introDone} />
 
       <a className="skip-link" href="#conteudo">
         Pular para o conteúdo
@@ -35,7 +39,9 @@ export function App() {
 
       <main id="conteudo">
         <Hero introDone={introDone} onOpenProject={setSelectedProject} />
+        <ParallaxJourney onOpenProject={setSelectedProject} />
         <ProjectsSection onOpenProject={setSelectedProject} />
+        <NeonScriptPartners />
         <AboutSection />
         <FooterCta />
       </main>

@@ -124,19 +124,18 @@ export function FooterCta() {
         <div className="container">
           <div className="cta-block">
             <div className="cta-copy">
-              <p className="section-eyebrow">Vamos fechar</p>
+              <p className="section-eyebrow">Contato</p>
               <h2 className="cta-title section-title--upper" id="cta-title">
                 <SplitText
-                  text="TEM UM PROJETO PRECISANDO DE"
+                  text="TEM MATERIAL BRUTO"
                   mode="words"
                   itemClassName="cta-title-word"
                 />{' '}
-                <span className="cta-graffiti-word">CORTE?</span>
+                <span className="cta-graffiti-word">NA MÃO?</span>
               </h2>
               <MarkerScribble className="cta-scribble" />
               <p className="cta-subtitle">
-                Manda a ideia, o prazo e a referência direto na DM do Instagram. Respondo rápido pra
-                alinharmos escopo e entrega.
+                Me manda a referência e o prazo na DM do Instagram. Respondo por lá mesmo.
               </p>
             </div>
 
@@ -148,7 +147,6 @@ export function FooterCta() {
                 href={SITE_CONFIG.instagramUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                data-cursor="DM NO IG"
                 aria-label={`Abrir Instagram ${SITE_CONFIG.instagramHandle}`}
               >
                 <img
@@ -166,10 +164,9 @@ export function FooterCta() {
                   href={SITE_CONFIG.instagramUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  data-cursor="DM NO IG"
                 >
                   <InstagramIcon />
-                  <RollText>Mandar DM no Instagram</RollText>
+                  <RollText>Chamar na DM</RollText>
                 </a>
               </Magnetic>
             </div>
@@ -183,8 +180,7 @@ export function FooterCta() {
             <a
               className="brand-logo"
               href="#topo"
-              data-cursor="hover"
-              aria-label={`${SITE_CONFIG.brand} — Voltar ao topo`}
+              aria-label={`${SITE_CONFIG.brand}, voltar ao topo`}
             >
               <img
                 className="brand-logo-img brand-logo-img--footer"
@@ -198,39 +194,22 @@ export function FooterCta() {
 
             <ul className="footer-links">
               <li>
-                <a
-                  href={SITE_CONFIG.instagramUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  data-cursor="hover"
-                >
+                <a href={SITE_CONFIG.instagramUrl} target="_blank" rel="noopener noreferrer">
                   Instagram ({SITE_CONFIG.instagramHandle})
                 </a>
               </li>
               <li>
-                <a
-                  href={SITE_CONFIG.youtubeUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  data-cursor="hover"
-                >
+                <a href={SITE_CONFIG.youtubeUrl} target="_blank" rel="noopener noreferrer">
                   YouTube
                 </a>
               </li>
               <li>
-                <a
-                  href={SITE_CONFIG.vimeoUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  data-cursor="hover"
-                >
+                <a href={SITE_CONFIG.vimeoUrl} target="_blank" rel="noopener noreferrer">
                   Vimeo
                 </a>
               </li>
               <li>
-                <a href={`mailto:${SITE_CONFIG.email}`} data-cursor="hover">
-                  {SITE_CONFIG.email}
-                </a>
+                <a href={`mailto:${SITE_CONFIG.email}`}>{SITE_CONFIG.email}</a>
               </li>
             </ul>
           </div>

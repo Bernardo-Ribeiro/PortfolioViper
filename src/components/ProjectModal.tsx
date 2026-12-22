@@ -2,6 +2,7 @@ import { useEffect, useRef } from 'react';
 import { SITE_CONFIG, type ProjectItem } from '../data/projects';
 import { gsap, MOTION } from '../lib/gsap';
 import { ArrowUpRightIcon, CloseIcon } from './Icons';
+import { ViperVideoPlayer } from './ViperVideoPlayer';
 
 interface ProjectModalProps {
   project: ProjectItem | null;
@@ -17,7 +18,8 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
     if (!dialog) return;
 
     if (project) {
-      triggerRef.current = document.activeElement instanceof HTMLElement ? document.activeElement : null;
+      triggerRef.current =
+        document.activeElement instanceof HTMLElement ? document.activeElement : null;
 
       if (!dialog.open) {
         dialog.showModal();
@@ -45,12 +47,7 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
     }
   }, [project]);
 
-  const isDirectVideo = Boolean(
-    project?.fullVideoUrl && /\.(mp4|webm|ogg)(\?.*)?$/i.test(project.fullVideoUrl)
-  );
-  const isEmbedUrl = Boolean(
-    project?.fullVideoUrl && !isDirectVideo && /^https?:\/\//i.test(project.fullVideoUrl)
-  );
+  const activeVideoSrc = project?.fullVideoUrl || project?.previewVideoUrl || '';
 
   return (
     <dialog
@@ -74,7 +71,13 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
               <h2 className="dialog-title" id="dialog-title">
                 {project.title}
               </h2>
-              <p className="dialog-client">{project.client}</p>
+              <p className="dialog-client">
+                {project.serifSubtitle ? (
+                  <span className="serif-italic">{project.serifSubtitle}</span>
+                ) : (
+                  project.client
+                )}
+              </p>
             </div>
 
             <button
@@ -88,43 +91,24 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
           </div>
 
           <div className="dialog-player-wrap">
-            <div
-              className={`dialog-player${project.format === 'vertical' ? ' is-vertical' : ''}`}
-            >
-              {isDirectVideo && (
-                <video src={project.fullVideoUrl} controls autoPlay playsInline />
-              )}
-
-              {isEmbedUrl && (
-                <iframe
-                  src={project.fullVideoUrl}
-                  title={project.title}
-                  allow="autoplay; fullscreen; picture-in-picture"
-                  allowFullScreen
-                />
-              )}
-
-              {!isDirectVideo && !isEmbedUrl && (
+            {activeVideoSrc ? (
+              <ViperVideoPlayer
+                src={activeVideoSrc}
+                poster={project.thumbnailUrl}
+                title={project.title}
+                autoPlay
+                aspect={project.format}
+              />
+            ) : (
+              <div className={`dialog-player${project.format === 'vertical' ? ' is-vertical' : ''}`}>
                 <div className="dialog-video-fallback">
-                  <svg
-                    width="42"
-                    height="42"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="url(#gold-metallic)"
-                    strokeWidth="1.8"
-                    aria-hidden="true"
-                  >
-                    <circle cx="12" cy="12" r="9.5" />
-                    <path d="M10 8.5l6 3.5-6 3.5V8.5Z" fill="url(#gold-metallic)" stroke="none" />
-                  </svg>
                   <p>
-                    Preencha <code>fullVideoUrl</code> do projeto <code>{project.id}</code> em{' '}
-                    <code>src/data/projects.ts</code> para reproduzir diretamente aqui.
+                    Adicione <code>fullVideoUrl</code> para o projeto <code>{project.id}</code> em{' '}
+                    <code>src/data/projects.ts</code>.
                   </p>
                 </div>
-              )}
-            </div>
+              </div>
+            )}
           </div>
 
           <div className="dialog-details">
@@ -154,7 +138,7 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
                 target="_blank"
                 rel="noopener noreferrer"
               >
-                <span>Ver vídeo original</span>
+                <span>Ver publicação original</span>
                 <ArrowUpRightIcon />
               </a>
 

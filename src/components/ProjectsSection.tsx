@@ -1,50 +1,34 @@
-import { useRef, useState } from 'react';
+import { useRef } from 'react';
 import {
+  ARC_GALLERY_WORKS,
   HORIZONTAL_PROJECTS,
   VERTICAL_PROJECTS,
-  type ProjectCategory,
   type ProjectItem,
 } from '../data/projects';
-import { gsap, MOTION, ScrollTrigger, useGSAP } from '../lib/gsap';
+import { gsap, MOTION, useGSAP } from '../lib/gsap';
+import { ArcGallery } from './ArcGallery';
 import { MarkerCircle, MarkerScribble, MarkerStarburst } from './GraffitiMarks';
 import { KineticMarquee } from './KineticMarquee';
 import { ProjectCard } from './ProjectCard';
+import { ReadingMorphCard } from './ReadingMorphCard';
 import { SplitText } from './SplitText';
-
-type FilterValue = 'todos' | ProjectCategory;
-
-const FILTERS: { value: FilterValue; label: string }[] = [
-  { value: 'todos', label: 'Todos' },
-  { value: 'comercial', label: 'Comerciais' },
-  { value: 'institucional', label: 'Institucionais' },
-  { value: 'agencia', label: 'Agências' },
-];
 
 interface ProjectsSectionProps {
   onOpenProject: (project: ProjectItem) => void;
 }
 
 export function ProjectsSection({ onOpenProject }: ProjectsSectionProps) {
-  const [activeFilter, setActiveFilter] = useState<FilterValue>('todos');
-  const horizontalRef = useRef<HTMLElement>(null);
-  const viewportRef = useRef<HTMLDivElement>(null);
-  const trackRef = useRef<HTMLDivElement>(null);
-  const progressBarRef = useRef<HTMLDivElement>(null);
+  const morphSectionRef = useRef<HTMLElement>(null);
   const verticalRef = useRef<HTMLElement>(null);
-  const hasFilteredRef = useRef(false);
 
-  const visibleHorizontal =
-    activeFilter === 'todos'
-      ? HORIZONTAL_PROJECTS
-      : HORIZONTAL_PROJECTS.filter((item) => item.category === activeFilter);
+  const featuredMorphProjects = HORIZONTAL_PROJECTS.slice(0, 3);
 
-  // Animações de entrada do cabeçalho da galeria 16:9
   useGSAP(
     () => {
       const mm = gsap.matchMedia();
 
       mm.add('(prefers-reduced-motion: no-preference)', () => {
-        const scribble = horizontalRef.current?.querySelector<SVGPathElement>(
+        const scribble = morphSectionRef.current?.querySelector<SVGPathElement>(
           '.section-scribble .graffiti-draw-path'
         );
         if (scribble) {
@@ -52,15 +36,15 @@ export function ProjectsSection({ onOpenProject }: ProjectsSectionProps) {
           gsap.set(scribble, { strokeDasharray: len, strokeDashoffset: len });
         }
 
-        gsap.from('.h-title-word', {
+        gsap.from('.morph-title-word', {
           yPercent: 115,
           opacity: 0,
           duration: 0.78,
-          stagger: 0.06,
+          stagger: 0.055,
           ease: 'power4.out',
           scrollTrigger: {
-            trigger: horizontalRef.current,
-            start: 'top 80%',
+            trigger: morphSectionRef.current,
+            start: 'top 82%',
             once: true,
           },
         });
@@ -71,32 +55,8 @@ export function ProjectsSection({ onOpenProject }: ProjectsSectionProps) {
           delay: 0.16,
           ease: 'power3.out',
           scrollTrigger: {
-            trigger: horizontalRef.current,
-            start: 'top 80%',
-            once: true,
-          },
-        });
-
-        gsap.to('.section-starburst', {
-          rotate: 180,
-          ease: 'none',
-          scrollTrigger: {
-            trigger: horizontalRef.current,
-            start: 'top bottom',
-            end: 'bottom top',
-            scrub: 0.7,
-          },
-        });
-
-        gsap.from('.section-meta-reveal', {
-          y: 22,
-          opacity: 0,
-          duration: MOTION.durReveal,
-          stagger: 0.08,
-          ease: MOTION.easeSmooth,
-          scrollTrigger: {
-            trigger: horizontalRef.current,
-            start: 'top 80%',
+            trigger: morphSectionRef.current,
+            start: 'top 82%',
             once: true,
           },
         });
@@ -104,91 +64,9 @@ export function ProjectsSection({ onOpenProject }: ProjectsSectionProps) {
 
       return () => mm.revert();
     },
-    { scope: horizontalRef }
+    { scope: morphSectionRef }
   );
 
-  // Scroll Horizontal Filmstrip com GSAP + ScrollTrigger (desktop >= 769px)
-  // Mobile usa swipe nativo com scroll-snap sem travar a tela.
-  useGSAP(
-    () => {
-      const section = horizontalRef.current;
-      const viewport = viewportRef.current;
-      const track = trackRef.current;
-      const progressBar = progressBarRef.current;
-      if (!section || !viewport || !track || !progressBar) return;
-
-      const mm = gsap.matchMedia();
-
-      mm.add('(min-width: 769px) and (prefers-reduced-motion: no-preference)', () => {
-        const getScrollAmount = () => {
-          const distance = track.scrollWidth - viewport.clientWidth;
-          return distance > 0 ? -distance : 0;
-        };
-
-        // Se o filtro atual já couber inteiro na tela, não precisa fixar (pin)
-        if (getScrollAmount() === 0) {
-          gsap.set(track, { x: 0 });
-          gsap.set(progressBar, { scaleX: 1 });
-          ScrollTrigger.refresh();
-          return;
-        }
-
-        gsap.set(progressBar, { scaleX: 0 });
-
-        const tl = gsap.timeline({
-          scrollTrigger: {
-            trigger: section,
-            start: 'top top',
-            end: () => `+=${Math.abs(getScrollAmount())}`,
-            pin: true,
-            scrub: 1, // Fluido e suave com inércia de câmera deslizando
-            anticipatePin: 1,
-            invalidateOnRefresh: true,
-          },
-        });
-
-        tl.to(track, {
-          x: getScrollAmount,
-          ease: 'none',
-        }).to(
-          progressBar,
-          {
-            scaleX: 1,
-            ease: 'none',
-          },
-          0
-        );
-      });
-
-      // Re-entrada suave ao alternar filtro de categoria
-      if (hasFilteredRef.current) {
-        mm.add('(prefers-reduced-motion: no-preference)', () => {
-          gsap.fromTo(
-            '.filmstrip-card-slot',
-            { y: 18, opacity: 0 },
-            {
-              y: 0,
-              opacity: 1,
-              duration: 0.48,
-              stagger: 0.07,
-              ease: 'power3.out',
-              overwrite: true,
-            }
-          );
-        });
-      } else {
-        hasFilteredRef.current = true;
-      }
-
-      // Garante que as seções abaixo (Marquee, 9:16, Sobre, CTA) recalculam posições após o pin
-      ScrollTrigger.refresh();
-
-      return () => mm.revert();
-    },
-    { scope: horizontalRef, dependencies: [activeFilter], revertOnUpdate: true }
-  );
-
-  // Verticais 9:16: círculo rabiscado desenhando em "9:16" + parallax oposto entre colunas
   useGSAP(
     () => {
       const mm = gsap.matchMedia();
@@ -300,78 +178,87 @@ export function ProjectsSection({ onOpenProject }: ProjectsSectionProps) {
     { scope: verticalRef }
   );
 
-  const countFormatted = String(visibleHorizontal.length).padStart(2, '0');
-
   return (
     <>
-      {/* 2. Projetos — Horizontais 16:9 com Scroll Horizontal Filmstrip (Bloco #222222) */}
+      <div id="projetos" className="section--deep">
+        <ArcGallery
+          items={ARC_GALLERY_WORKS}
+          onSelectItem={(idx) => {
+            const entry = ARC_GALLERY_WORKS[idx];
+            if (entry) onOpenProject(entry.project);
+          }}
+          curve={1.08}
+          split={1.05}
+          parallax={1}
+          accent="#f5d37a"
+          ink="rgba(245, 245, 245, 0.68)"
+        >
+          <div className="arc-heading-block">
+            <p className="section-eyebrow">Arquivo 16:9</p>
+            <h2 className="arc-heading-title">
+              TRABALHOS.{' '}
+              <span className="serif-italic-accent">Arraste para girar.</span>
+            </h2>
+          </div>
+        </ArcGallery>
+      </div>
+
       <section
-        ref={horizontalRef}
-        className="section section--primary projects-filmstrip"
-        id="projetos"
-        aria-labelledby="horizontais-title"
+        ref={morphSectionRef}
+        className="section section--primary morph-dossier-section"
+        aria-labelledby="dossies-title"
       >
         <div className="container">
-          <div className="section-header filmstrip-header">
+          <div className="section-header">
             <div className="section-heading">
-              <div className="section-eyebrow-row section-meta-reveal">
-                <p className="section-eyebrow">Formato 16:9</p>
+              <div className="section-eyebrow-row">
+                <p className="section-eyebrow">Bastidores</p>
                 <MarkerStarburst className="section-starburst" />
               </div>
-              <h2 className="section-title section-title--upper" id="horizontais-title">
+              <h2 className="section-title section-title--upper" id="dossies-title">
                 <SplitText
-                  text="COMERCIAIS & INSTITUCIONAIS"
+                  text="POR DENTRO"
                   mode="words"
-                  itemClassName="h-title-word"
-                />
+                  itemClassName="morph-title-word"
+                />{' '}
+                <span className="serif-italic-accent">do corte.</span>
               </h2>
               <MarkerScribble className="section-scribble" />
             </div>
-
-            <div className="filmstrip-controls section-meta-reveal">
-              <div className="filter-bar" role="group" aria-label="Filtrar projetos horizontais">
-                {FILTERS.map((filter) => {
-                  const isActive = activeFilter === filter.value;
-                  return (
-                    <button
-                      key={filter.value}
-                      className={`filter-btn${isActive ? ' is-active' : ''}`}
-                      type="button"
-                      data-cursor="hover"
-                      aria-pressed={isActive}
-                      onClick={() => setActiveFilter(filter.value)}
-                    >
-                      {filter.label}
-                    </button>
-                  );
-                })}
-              </div>
-
-              <div className="gallery-progress-wrap" aria-hidden="true">
-                <span className="gallery-progress-hint">Role para deslizar ({countFormatted})</span>
-                <div className="gallery-progress-track">
-                  <div ref={progressBarRef} className="gallery-progress-bar" />
-                </div>
-              </div>
-            </div>
           </div>
-        </div>
 
-        <div ref={viewportRef} className="projects-filmstrip-viewport">
-          <div ref={trackRef} className="projects-filmstrip-track">
-            {visibleHorizontal.map((project) => (
-              <div key={project.id} className="filmstrip-card-slot">
-                <ProjectCard project={project} onSelect={onOpenProject} />
-              </div>
+          <div className="morph-cards-grid">
+            {featuredMorphProjects.map((project) => (
+              <ReadingMorphCard
+                key={project.id}
+                title={project.title}
+                author={project.serifSubtitle ?? project.client}
+                synopsis={project.synopsis ?? project.scopeDetail}
+                stats={
+                  project.morphStats ?? [
+                    { value: project.resultBadge, label: 'Alcance' },
+                    { value: '4K', label: 'Master' },
+                    { value: project.software[0] ?? 'Premiere', label: 'Ilha' },
+                  ]
+                }
+                scenes={
+                  project.scenes ?? [
+                    {
+                      src: project.thumbnailUrl ?? './assets/media/showreel.webp',
+                      alt: project.title,
+                    },
+                  ]
+                }
+                actionLabel="Assistir corte"
+                onAction={() => onOpenProject(project)}
+              />
             ))}
           </div>
         </div>
       </section>
 
-      {/* Faixa cinética editorial × grafite travada ao scroll */}
       <KineticMarquee />
 
-      {/* 3. Projetos — Verticais 9:16 (Bloco #141414) */}
       <section
         ref={verticalRef}
         className="section section--deep section--urban-grid"
@@ -383,17 +270,13 @@ export function ProjectsSection({ onOpenProject }: ProjectsSectionProps) {
             <div className="section-heading">
               <div className="section-eyebrow-row section-meta-reveal">
                 <span className="circled-word-wrap">
-                  <span className="section-eyebrow">Formato 9:16</span>
+                  <span className="section-eyebrow">9:16</span>
                   <MarkerCircle className="circled-badge-svg" />
                 </span>
               </div>
               <h2 className="section-title section-title--upper" id="verticais-title">
-                <SplitText text="VERTICAIS & SOCIAL" mode="words" itemClassName="v-title-word" />
+                <SplitText text="REELS & CAMPANHAS" mode="words" itemClassName="v-title-word" />
               </h2>
-              <p className="section-subtitle section-meta-reveal">
-                Cortes nativos para Reels, TikTok e anúncios com gancho imediato nos 3 primeiros
-                segundos.
-              </p>
             </div>
           </div>
 

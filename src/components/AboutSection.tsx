@@ -121,21 +121,21 @@ export function AboutSection() {
         <div className="about-grid">
           <div className="about-photo-wrap">
             <span className="about-tape-tag" aria-hidden="true">
-              VCR3ATOR
+              VIPER
             </span>
             <div className="about-photo-frame">
               {SITE_CONFIG.aboutPhotoUrl ? (
                 <img
                   className="about-photo-media"
                   src={SITE_CONFIG.aboutPhotoUrl}
-                  alt="Foto pessoal do editor de vídeo"
+                  alt="Retrato do Viper na ilha de edição"
                   width={600}
                   height={750}
                   loading="lazy"
                 />
               ) : (
                 <div className="about-photo-placeholder about-photo-media">
-                  <span>Espaço reservado para sua foto pessoal (4:5)</span>
+                  <span>Foto pessoal (4:5)</span>
                 </div>
               )}
             </div>
@@ -146,25 +146,25 @@ export function AboutSection() {
               <p className="section-eyebrow about-reveal">Sobre</p>
               <h2 className="section-title section-title--upper" id="sobre-title">
                 <SplitText
-                  text="EDIÇÃO SEM ENROLAÇÃO, FEITA PARA DAR"
+                  text="OUVIDO DE MÚSICA,"
                   mode="words"
                   itemClassName="about-title-word"
                 />{' '}
                 <span className="circled-word-wrap circled-word-wrap--lg">
-                  <SplitText text="RESULTADO." mode="words" itemClassName="about-title-word" />
+                  <SplitText text="OLHO DE CINEMA." mode="words" itemClassName="about-title-word" />
                   <MarkerCircle className="about-circle-svg" />
                 </span>
               </h2>
             </div>
 
             <p className="about-text about-reveal">
-              Sou editor de vídeo focado em transformar material bruto em peças com ritmo, clareza e
-              identidade. Trabalho direto com marcas, empresas, agências e produtoras — cuidando do
-              corte, cor, sound design e motion para que cada entrega segure atenção de verdade.
+              Edito comerciais, clipes e campanhas para marcas e produtoras. Gosto de cruzar
+              estética limpa com a escola do hip-hop: corte no tempo certo, som pesado e imagem sem
+              excesso.
             </p>
 
             <div className="about-reveal">
-              <h3 className="software-group-title">Softwares no fluxo</h3>
+              <h3 className="software-group-title">Ferramentas</h3>
               <ul className="software-list">
                 {SOFTWARE_STACK.map((item) => (
                   <li key={item.code} className="software-chip">
